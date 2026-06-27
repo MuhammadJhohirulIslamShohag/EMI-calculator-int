@@ -1,0 +1,227 @@
+/* App.css additions */
+.App {
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-grow: 1;
+}
+
+.App p {
+  color: var(--text);
+  margin-bottom: 40px;
+  max-width: 600px;
+}
+
+.calculator-container {
+  width: 100%;
+  max-width: 500px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 32px;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+select.text-input {
+  appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%236b6375' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 16px;
+  padding-right: 40px;
+}
+
+select.text-input option {
+  background: var(--bg);
+  color: var(--text-h);
+}
+
+/* Form Styles */
+.form-group-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0px;
+  margin-bottom: 32px;
+}
+.currency-switcher{
+  padding: 20px 0px
+}
+.input-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 28px
+}
+
+.input-label {
+  font-family: var(--heading);
+  font-weight: 500;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-h);
+}
+
+.text-input {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 16px;
+  font-family: var(--sans);
+  color: var(--text-h);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.text-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
+/* Results Section */
+.results-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 24px 0;
+}
+
+.results-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.result-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 16px;
+}
+
+.result-row.highlighted {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-bg);
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px dashed var(--accent-border);
+}
+
+.result-value {
+  font-family: var(--mono);
+  color: var(--text-h);
+}
+
+.result-row.highlighted .result-value {
+  color: var(--accent);
+}
+
+/* Outer Shell Card Layout */
+.premium-calculator-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 28px; /* Extra rounded corners like the mobile mockup */
+  box-shadow: var(--shadow);
+  overflow: hidden; /* Ensures the header image clips to the rounded corners */
+  box-sizing: border-box;
+  text-align: left;
+}
+
+/* Hero Picture Section */
+.calculator-hero-banner {
+  position: relative;
+  width: 100%;
+  height: 180px;
+  /* Replace below with your local path: url('./assets/bangladesh-bg.jpg') */
+  background-image: url('https://images.unsplash.com/photo-1590001155093-a3c66ab0c3ff?q=80&w=600'); 
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: flex-end;
+  padding: 20px 24px;
+  box-sizing: border-box;
+}
+
+/* Soft shade gradient layer on image to make text readable */
+.banner-overlay-gradient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.4));
+}
+
+.banner-title {
+  position: relative;
+  color: #ffffff !important; /* Keep white even in light mode */
+  font-size: 26px;
+  margin: 0;
+  z-index: 2;
+}
+
+/* Calculator Form Body styling padding */
+.calculator-body-content {
+  padding: 24px;
+}
+
+/* Floating Animation Keyframes */
+@keyframes softFloat {
+  0% { transform: translateY(0px) rotate(0deg); opacity: 0.8; }
+  50% { transform: translateY(-20px) rotate(10deg); opacity: 0.9; }
+  100% { transform: translateY(0px) rotate(0deg); opacity: 0.7; }
+}
+
+/* Floating Taka Graphics */
+.floating-icon {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.8);
+  font-family: var(--sans);
+  font-weight: bold;
+  pointer-events: none;
+  z-index: 1;
+  animation: softFloat 4s ease-in-out infinite;
+}
+
+.icon-1 { top: 20%; left: 15%; font-size: 25px; animation-delay: 0s; }
+.icon-2 { top: 40%; right: 20%; font-size: 35px; animation-delay: 1s; }
+.icon-3 { top: 15%; right: 40%; font-size: 45px; animation-delay: 2.5s; }
+
+/* Refined Form fields matching your mockup colors */
+.text-input {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 16px;
+  color: var(--text-h);
+  background: var(--social-bg); /* Translucent input container look */
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+/* Elegant bottom calculation container banner highlighting */
+.result-row.highlighted {
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--accent), #7928ca); /* Rich signature app finish */
+  padding: 16px;
+  border-radius: 14px;
+  border: none;
+  box-shadow: 0 4px 12px var(--accent-bg);
+}
+
+.result-row.highlighted .result-value {
+  color: #ffffff;
+}
+
+
