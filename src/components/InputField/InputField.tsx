@@ -24,9 +24,10 @@ export const InputField: React.FC<InputFieldProps> = ({
    */
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const rawValue = e.target.value;
+    console.log("Raw Input Value:", rawValue); // Debugging: Log the raw input value for tracing
 
     // 1. Safe Fallback: If the text field is entirely empty, instantly reset the parent state to 0
-    if (rawValue === "") {
+    if (rawValue === "0" || rawValue === "") {
       onChange(0);
       return;
     }
@@ -36,6 +37,8 @@ export const InputField: React.FC<InputFieldProps> = ({
 
     // 3. String Parser: Cast the sanitized text string back into a standard JavaScript Float/Integer
     const parsedValue = Number(cleanValue);
+
+    console.log("Parsed Numeric Value:", parsedValue); // Debugging: Log the parsed numeric value for tracing
 
     // 4. Verification Check: Guard statement ensuring that the parsed number is valid before updating state
     if (!isNaN(parsedValue)) {
